@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Для самой особенной девушки</title>
+  <meta name="description" content="У меня есть кое-что для тебя…">
+  <meta name="theme-color" content="#05070f">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Так ссылка выглядит в Telegram, WhatsApp и iMessage -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Для самой особенной девушки">
+  <meta property="og:description" content="У меня есть кое-что для тебя…">
+  <meta property="og:image" content="https://lonelykid.github.io/for-you/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23160a1a'/%3E%3Cpath d='M16 25C6 17.5 8.500 8 16 12.500 23.500 8 26 17.500 16 25z' fill='%23e8b978'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Old+Standard+TT:ital@0;1&family=Spectral:ital,wght@0,400;1,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-intro">
+
+  <!-- Небо за всеми экранами: цвета плавно перетекают друг в друга -->
+  <div class="backdrop" aria-hidden="true">
+    <i class="tint tint-night"></i>
+    <i class="tint tint-wine"></i>
+    <i class="tint tint-deep"></i>
+  </div>
+
+  <!-- ═══ Первый экран ═══ -->
+  <div class="intro" id="intro">
+    <div class="valley" id="valley" aria-hidden="true">
+      <canvas data-layer="sky"></canvas>
+      <canvas data-layer="mountains"></canvas>
+      <canvas data-layer="forest"></canvas>
+      <canvas data-layer="hill"></canvas>
+      <div class="smoke" id="smoke"><i></i><i></i><i></i></div>
+      <canvas data-layer="front"></canvas>
+    </div>
+    <div class="intro-text">
+      <h1 class="intro-title" data-text="intro.title"></h1>
+      <p class="intro-sub" data-text="intro.subtitle"></p>
+      <button class="open" id="open" type="button"><span data-text="intro.button"></span></button>
+    </div>
+  </div>
+
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <!-- ═══ Подарок ═══ -->
+  <main id="gift" hidden>
+
+    <section class="screen greeting" data-tint="wine" id="greeting" tabindex="-1">
+      <div class="bokeh" id="bokeh" aria-hidden="true"></div>
+      <h2 class="greeting-title">
+        <span class="line"><span data-text="greeting.titleTop"></span></span>
+        <span class="line gold"><span data-text="greeting.titleBottom"></span></span>
+      </h2>
+      <div class="prose" data-paragraphs="greeting.text"></div>
+      <p class="further reveal"><span data-text="greeting.hint"></span><i aria-hidden="true"></i></p>
+    </section>
+
+    <section class="screen reasons" data-tint="night" id="reasons">
+      <h2 class="heading reveal" data-text="reasons.title"></h2>
+      <div class="branch" id="branch">
+        <canvas aria-hidden="true"></canvas>
+        <div class="balls" id="balls"></div>
+      </div>
+      <div class="reason" id="reason" aria-live="polite">
+        <p class="hint" data-text="reasons.hint"></p>
+      </div>
+      <p class="reasons-all" id="reasonsAll" data-text="reasons.allOpened" hidden></p>
+    </section>
+
+    <section class="screen surprises" data-tint="deep" id="surprises">
+      <h2 class="heading reveal" data-text="surprises.title"></h2>
+      <p class="hint reveal" data-text="surprises.hint"></p>
+      <div class="boxes" id="boxes"></div>
+    </section>
+
+    <section class="screen letter" data-tint="night" id="letter">
+      <h2 class="heading reveal" data-text="letter.title"></h2>
+      <div class="mail reveal" id="mail">
+        <div class="fold"><div class="fold-in">
+          <article class="paper" id="paper" tabindex="-1"></article>
+        </div></div>
+        <div class="envelope">
+          <i class="env-back"></i>
+          <i class="env-flap"></i>
+          <i class="env-front"></i>
+          <button class="seal" id="seal" type="button" aria-expanded="false" aria-controls="paper" aria-label="Открыть письмо">
+            <svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0 9.500C-14.500 0-9-11.500 0-4.500 9-11.500 14.500 0 0 9.500z"/></svg>
+          </button>
+        </div>
+      </div>
+      <p class="hint letter-hint reveal" id="letterHint" data-text="letter.hint"></p>
+    </section>
+
+    <section class="screen wish" data-tint="wine" id="wish">
+      <h2 class="heading reveal" data-text="wish.title"></h2>
+      <div class="clock reveal" id="clock" aria-hidden="true"></div>
+      <button class="midnight reveal" id="midnight" type="button" data-text="wish.button"></button>
+      <div class="fold wish-fold" id="wishFold"><div class="fold-in">
+        <div class="prose" id="wishText" data-paragraphs="wish.text" data-manual></div>
+      </div></div>
+    </section>
+
+    <section class="screen world" data-tint="deep" id="world">
+      <button class="globe reveal" id="globe" type="button" aria-label="Снежный шар. Коснись, чтобы встряхнуть">
+        <span class="glass"><canvas id="globeCanvas"></canvas></span>
+        <span class="stand"><span class="plate" data-text="globe.plate"></span></span>
+      </button>
+      <p class="world-text reveal"><span data-text="globe.line1"></span> <em data-text="globe.line2"></em></p>
+      <p class="hint reveal" id="globeHint" data-text="globe.hint" aria-live="polite"></p>
+    </section>
+
+    <section class="screen final" data-tint="deep" id="final">
+      <canvas class="final-valley" id="finalValley" aria-hidden="true"></canvas>
+      <div class="final-in">
+        <button class="bigheart" id="bigheart" type="button" aria-label="Коснись сердца"><canvas></canvas></button>
+        <h2 class="final-title">
+          <span class="final-1 reveal" data-text="final.line1"></span>
+          <span class="final-2 reveal" data-text="final.line2"></span>
+        </h2>
+        <p class="final-sign reveal" data-text="final.sign"></p>
+      </div>
+      <footer class="made" data-text="final.footer"></footer>
+    </section>
+  </main>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="flood" id="flood" aria-hidden="true"></div>
+
+  <!-- Кнопка музыки -->
+  <button class="music" id="music" type="button" aria-pressed="false" aria-label="Включить музыку">
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
+  <audio id="song" loop preload="auto"></audio>
+
+  <noscript><p class="noscript">Чтобы открыть подарок, включи JavaScript в браузере.</p></noscript>
+
+  <script src="config.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
